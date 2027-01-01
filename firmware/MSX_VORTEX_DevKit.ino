@@ -1,8 +1,9 @@
 // ============================================================
-// MSX VORTEX v1.1 - Firmware ESP32 DevKit v1 (sin pantalla)
+// MSX VORTEX v1.2 - Firmware ESP32 DevKit v1 (sin pantalla)
 // Chat MSX <-> Groq con memoria, NVS, NTP
 // UART 57600 8N1: RX=GPIO16, TX=GPIO17, RTS=GPIO18
 // Carlos de la Fuente - Altaris Software 2026
+// v1.2: ya no llegan respuestas vacias con los modelos gpt-oss
 // ============================================================
 
 #include <WiFi.h>
@@ -166,7 +167,11 @@ String consultarIA(const String& pregunta) {
 
   JsonDocument req;
   req["model"] = cfgModelo;
-  req["max_tokens"] = MAX_RESPUESTA;
+  // Los modelos gpt-oss "piensan" antes de contestar y eso gasta el mismo cupo que la respuesta.
+  // Con 500 a veces lo gastaban todo pensando y la respuesta llegaba vacia.
+  bool piensa = cfgModelo.indexOf("gpt-oss") >= 0;
+  req["max_tokens"] = piensa ? 1000 : MAX_RESPUESTA;
+  if (piensa) req["reasoning_effort"] = "low";
   JsonArray msgs = req["messages"].to<JsonArray>();
 
   // System: personalidad + fecha/hora actual
@@ -249,7 +254,10 @@ String consultarIA(const String& pregunta) {
   if (doc["error"]) {
     return String("[error API: ") + doc["error"]["message"].as<String>().substring(0, 100) + "]";
   }
-  return doc["choices"][0]["message"]["content"].as<String>();
+  String salida = doc["choices"][0]["message"]["content"] | "";
+  salida.trim();
+  if (salida.length() == 0) return "[la IA contesto vacio, proba de nuevo]";
+  return salida;
 }
 
 // ============ Comandos especiales ============
@@ -317,7 +325,7 @@ String procesarComando(const String& msg) {
   }
 
   if (ml == "/estado") {
-    String r = "vortex v1.0 - ";
+    String r = "vortex v1.2 - ";
     if (WiFi.status() == WL_CONNECTED) {
       r += "wifi " + cfgSsid + " ok, ip " + WiFi.localIP().toString();
     } else {
