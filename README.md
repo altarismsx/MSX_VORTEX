@@ -30,7 +30,7 @@ El módulo recuerda la conversación, así que se pueden hacer preguntas de segu
 
 ## Descargar
 
-**[Descargar MSX_VORTEX_DevKit_v1.1.zip](https://github.com/altarismsx/MSX_VORTEX/releases/download/v1.1/MSX_VORTEX_DevKit_v1.1.zip)**: firmware, programas para el MSX, manuales y guías. También con el botón verde **Code → Download ZIP** de esta página.
+**[Descargar MSX_VORTEX_DevKit_v1.2.zip](https://github.com/altarismsx/MSX_VORTEX/releases/download/v1.2/MSX_VORTEX_DevKit_v1.2.zip)**: firmware, programas para el MSX, manuales y guías. También con el botón verde **Code → Download ZIP** de esta página.
 
 ## Qué hace falta
 
@@ -91,6 +91,11 @@ La red, la clave, la personalidad y el modelo quedan guardados en el módulo. El
 | `docs/` | manuales de usuario (castellano, portugués, italiano), manuales técnicos (castellano, portugués) y la guía de comandos y modelos |
 | `COMO_OBTENER_CLAVE.txt` y otros | guías para sacar la clave gratis (castellano, inglés, italiano, portugués) |
 | `README.txt` | el resumen original del paquete |
+
+## Versión 1.2
+
+- Corregido: con los modelos gpt-oss a veces la respuesta llegaba vacía
+- Si ya tenés un Vortex, alcanza con volver a grabar el firmware: la red, la clave y el modelo quedan guardados
 
 ## Versión 1.1
 

@@ -2,7 +2,7 @@
    MSX VORTEX - PROYECTO COMPLETO (ESP32 DevKit v1)
    Chat con Inteligencia Artificial para MSX
    Carlos de la Fuente - Altaris Software 2026
-   Version 1.1 - agosto 2026
+   Version 1.2 - enero 2027
 ============================================================
 
 Version economica del Modulo Vortex, sobre placa ESP32
@@ -12,7 +12,15 @@ Todos los archivos de codigo vienen SIN credenciales:
 cada usuario configura su WiFi y su clave desde el MSX.
 
 ------------------------------------------------------------
-NOVEDADES DE ESTA VERSION (1.1)
+NOVEDADES DE ESTA VERSION (1.2)
+------------------------------------------------------------
+- Corregido: con los modelos gpt-oss a veces la respuesta
+  llegaba vacia.
+- Si ya tenes un Vortex, alcanza con volver a grabar el
+  firmware. La red, la clave y el modelo quedan guardados.
+
+------------------------------------------------------------
+NOVEDADES DE LA VERSION 1.1
 ------------------------------------------------------------
 - Modelo de IA actualizado a openai/gpt-oss-120b
   (el anterior, Llama 3.3, fue dado de baja por Groq).
